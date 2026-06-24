@@ -1,0 +1,107 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background-color: #fcfcfc;
+  color: #1a1a1a;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 10px;
+}
+
+figure {
+  margin: 0;
+  background-color: #f0f0f0;
+  border: 2px solid #ccc;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+figure img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.label {
+  padding: 12px;
+  text-align: center;
+  font-weight: bold;
+}
+
+
+@media screen and (min-width: 772px) {
+  main {
+    grid-template-columns: repeat(2, 1fr); 
+  }
+
+  figure {
+    border-radius: 50%; 
+    aspect-ratio: 1 / 1; 
+  }
+
+  figure img {
+    height: 100%; 
+  }
+
+  
+  figure:last-of-type {
+    grid-column: span 2;
+    border-radius: 0; 
+  }
+}
+
+@media screen and (min-width: 992px) {
+  main {
+    grid-template-columns: repeat(3, 1fr); 
+  }
+
+  figure {
+    border-radius: 0; 
+    aspect-ratio: auto; 
+  }
+
+  
+  figure:nth-of-type(3n) {
+    grid-column: span 2;
+  }
+
+  /* Reset the last-child override from the tablet breakpoint */
+  figure:last-of-type {
+    grid-column: span 2; 
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto; 
+  }
+}
+
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #121212;
+    color: #ffffff;
+  }
+
+  figure {
+    background-color: #1e1e1e; 
+    border-color: #000000;     
+  }
+
+  
+  .label {
+    color: #b00b69; 
+  }
+}
